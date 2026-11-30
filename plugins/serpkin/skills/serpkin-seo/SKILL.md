@@ -30,7 +30,7 @@ An unverified site gets a 6-page preview. To verify it:
    - Otherwise do the `suggested_action` (usually `serpkin_scan_site`) and stop.
 2. **Implement.** First call `serpkin_update_mission` with `action: "start"` so the user and other agents see it is in progress. Research missions are a tool call (`serpkin_research_keywords`), not a code change. Then follow `mission.implementation.steps` in order. Each step names a `file` (from the route map), an `action` (edit, create or run) and an `intent`. Adapt each `snippet` to the existing code; don't paste blindly. Use `recipe` and `acceptance_criteria` for anything the steps don't cover. Keep the change focused on this one mission.
 3. **Run checks.** Run the project's tests, type check and build.
-4. **Check the preview.** Once the branch has a preview deployment, run `npx -y --registry=https://registry.npmjs.org serpkin@0.2.21 check <preview-url>`. Exit code 1 means regressions; fix them and re-run.
+4. **Check the preview.** Once the branch has a preview deployment, run `npx -y --registry=https://registry.npmjs.org serpkin@0.2.22 check <preview-url>`. Exit code 1 means regressions; fix them and re-run.
 5. **Submit.** Call `serpkin_submit_result` with the PR URL, preview URL and a short test summary.
 6. **Verify the preview.** Technical missions: `serpkin_verify_mission` with `environment: "preview"` and `preview_url`. Content and research missions: `environment: "evidence"`.
 7. **Verify production.** Only after the human has merged and deployed, call `serpkin_verify_mission` with `environment: "production"`. If deploy checks are on (Settings → Automation), Serpkin does this by itself after the deploy.
@@ -53,6 +53,10 @@ If `serpkin_get_workspace` returns `serpkin.update_available: true`, tell the us
 For questions about the site ("how's my traffic?", "who links to me?", "am I in Google's AI answers?", "what changed this week?"), answer from the free read tools first: `serpkin_weekly_summary`, `serpkin_get_performance`, `serpkin_get_rankings`, `serpkin_get_backlinks`, `serpkin_get_ai_visibility`, `serpkin_site_watch`, `serpkin_get_site_context`. Research tools (keywords, SERP, competitors, gaps, briefs) cost credits: say the cost and ask first.
 
 For "what should I research?", "who are my competitors?" or "what should my site be about?", call `serpkin_research_plan` (free). It returns the topic map (each business topic as winning, close, behind, missing or not researched, with its best position, demand and next step), competitors spotted in the site's own search results and AI answers, and up to 5 ranked research moves, each with its evidence, `tool`, `input` and `credits`. Present the top moves with their evidence and cost; run one with its `input` only after the user agrees.
+
+For "what are my competitors doing?" or "who beats me?", call `serpkin_get_competitors` (free): each competitor with a `head_to_head` (shared searches and who leads, who moved ahead this week, searches only they rank for, AI answers citing them, not you). `serpkin_watch_competitors` (free to read) lists the watched competitors with their new, changed and removed pages, pricing changes and pages that target the user's brand; `add` and `remove` change the list (ask before removing: it deletes that competitor's history). Its `settings` action turns on optional research checks (demand, traction, links to removed pages) that cost credits under a monthly cap: preview the cost with `preview: true`, and turn one on or raise the cap only after the user agrees.
+
+For "why does this page rank below others?", call `serpkin_compare_page` with the page (and a search if the user names one). It is free when a brief from the last 30 days exists; otherwise it returns the cost (2 credits) and builds only with `refresh: true` after the user agrees. `make_mission` turns the gaps into a mission.
 
 ## Skipping a mission
 
