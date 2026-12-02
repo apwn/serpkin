@@ -1,5 +1,5 @@
 {
-  "description": "Serpkin: one line with the next SEO mission at session start (linked projects only), and one /serpkin:check reminder after a push or deploy. Opt out with SERPKIN_HOOKS=off.",
+  "description": "Serpkin: one line with the next SEO mission at session start (linked projects only; refreshed when a mission is submitted, verified or changed), and one /serpkin:check reminder after a push or deploy. Opt out with SERPKIN_HOOKS=off.",
   "hooks": {
     "SessionStart": [
       {
@@ -129,6 +129,16 @@
             "type": "command",
             "if": "Bash(bun run deploy*)",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/after-deploy.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*serpkin.*__serpkin_(submit_result|verify_mission|update_mission|create_mission)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/mission-changed.mjs\"",
             "timeout": 5
           }
         ]

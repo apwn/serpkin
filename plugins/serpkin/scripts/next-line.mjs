@@ -1,20 +1,21 @@
 // One line with the next Serpkin mission for the linked project: used by the Claude Code SessionStart hook
 // and `serpkin next --oneline`. Dependency-free (the plugin ships without the CLI's lib/).
 //
-// Fast and quiet by design: a short request timeout, a cache (≤ 1 request per 6 hours per site; failures
-// are remembered for 30 minutes), and no output at all when the project isn't linked (.serpkin.json),
+// Fast and quiet by design: a short request timeout, a cache (≤ 1 request per hour per site; failures
+// are remembered for 30 minutes; cleared by mission-changed.mjs when a mission is submitted, verified,
+// started, dismissed or created through the Serpkin MCP tools), and no output at all when the project isn't linked (.serpkin.json),
 // the user isn't signed in, the server isn't trusted, or the network is down.
 //
 // Same server rules as the CLI (cli/lib/config.mjs): a server named only by .serpkin.json (repository
 // content) is used only when it is the hosted default or a server the user already signed in to, and
 // SERPKIN_API_KEY is only sent to SERPKIN_SERVER (or the default). The key is never printed or cached.
-import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rename, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { homedir } from "node:os";
 import { join, dirname } from "node:path";
 
 export const DEFAULT_SERVER = "https://serpkin.com";
-export const CACHE_MS = 6 * 60 * 60 * 1000;
+export const CACHE_MS = 60 * 60 * 1000;
 export const FAILURE_CACHE_MS = 30 * 60 * 1000;
 export const TIMEOUT_MS = 2500;
 const SITE_ID = /^[A-Za-z0-9_-]{1,80}$/;
@@ -66,6 +67,18 @@ export async function resolveTarget(cwd, env = process.env) {
 
 const cachePath = (env, server, site) =>
   join(configDir(env), "cache", `next-${createHash("sha256").update(`${server}\n${site}`).digest("hex").slice(0, 24)}.json`);
+
+/** Drop the cached line for this project so the next session asks again. Never throws. */
+export async function forgetNext({ cwd = process.cwd(), env = process.env } = {}) {
+  try {
+    const t = await resolveTarget(cwd, env);
+    if (!t) return false;
+    await rm(cachePath(env, t.server, t.site_id), { force: true });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * The line, or "" when there is nothing to say. Never throws. `fetchImpl` and `now` are test seams.
