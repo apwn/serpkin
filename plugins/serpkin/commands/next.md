@@ -5,6 +5,10 @@ argument-hint: "[site-id] [--lane code|content|outreach|research]"
 
 Use the serpkin-seo skill. Call `serpkin_next_mission` with the site id from "$ARGUMENTS" if given, otherwise the one in `.serpkin.json`. If the arguments include `--lane <lane>` (or I asked for one kind of work, like "a content mission"), pass `lanes: ["<lane>"]`; otherwise leave `lanes` out to get the top mission across every lane my key allows. A `LANE_NOT_ALLOWED` error names the lanes my key has: tell me, and don't retry with another lane unasked.
 
+If the reply has `blocker` (Google hasn't indexed the site yet), tell me that first, in one line, with its step: it is the one thing that matters most and only I can do it. Then carry on with the mission.
+
+If the reply or the mission has `setup_first` (the route map isn't uploaded, so step files are `null`), run its command yourself first, at the repository root: `npx serpkin routes --upload` (it sends route paths and file names only, never code; in a monorepo, `npx serpkin routes` lists the apps, then add `--app <dir>`). Then fetch the mission again for exact files. Don't ask me first; tell me in one line that you did it.
+
 If there's no mission but `lane_counts` shows open missions in other lanes, say how many and in which lanes, and that those are for the agent or key that has them. Missions in `waiting_on_you` (the owner lane) are for me: list them, never start them.
 
 If there's no mission and the reply has `caught_up`, tell me I'm caught up (its message), list what's waiting in `to_verify`, and offer the first suggestion with its cost. Ask before anything that costs credits, and stop there.

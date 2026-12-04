@@ -1,8 +1,8 @@
 {
   "name": "serpkin",
   "displayName": "Serpkin",
-  "version": "0.2.26",
-  "description": "The SEO brain for your coding agent: ranked SEO missions with patch-ready plans, preview checks and verification.",
+  "version": "0.2.27",
+  "description": "SEO for coding agents: the next fix for your site from its scan and Search Console data, with files and steps, checked on your preview and live site, then measured.",
   "author": {
     "name": "Serpkin",
     "url": "https://serpkin.com"
@@ -10,5 +10,17 @@
   "homepage": "https://serpkin.com",
   "repository": "https://github.com/apwn/serpkin",
   "license": "MIT",
-  "keywords": ["seo", "nextjs", "mcp", "search-console"]
+  "keywords": [
+    "seo",
+    "technical-seo",
+    "search-console",
+    "core-web-vitals",
+    "structured-data",
+    "sitemap",
+    "mcp",
+    "nextjs",
+    "astro",
+    "sveltekit",
+    "ai-search"
+  ]
 }
