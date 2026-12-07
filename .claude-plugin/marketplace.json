@@ -10,7 +10,7 @@
       "name": "serpkin",
       "source": "./plugins/serpkin",
       "description": "SEO for coding agents: the next fix for your site from its scan and Search Console data, with files and steps, checked on your preview and live site, then measured.",
-      "version": "0.2.29",
+      "version": "0.2.30",
       "category": "development",
       "tags": [
         "seo",
