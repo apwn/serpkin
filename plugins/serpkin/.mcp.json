@@ -6,7 +6,7 @@
       "args": [
         "-y",
         "--registry=https://registry.npmjs.org",
-        "serpkin@0.2.30",
+        "serpkin@0.3.0",
         "mcp"
       ],
       "env": {
