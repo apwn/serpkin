@@ -9,7 +9,7 @@ If the reply has `blocker` (Google hasn't indexed the site yet), tell me that fi
 
 If the reply or the mission has `setup_first` (the route map isn't uploaded, so step files are `null`), run its command yourself first, at the repository root: `npx serpkin routes --upload` (it sends route paths and file names only, never code; in a monorepo, `npx serpkin routes` lists the apps, then add `--app <dir>`). Then fetch the mission again for exact files. Don't ask me first; tell me in one line that you did it.
 
-If there's no mission but `lane_counts` shows open missions in other lanes, say how many and in which lanes, and that those are for the agent or key that has them. Missions in `waiting_on_you` (the owner lane) are for me: list them, never start them.
+If there's no mission but `lane_counts` shows open missions in other lanes, say how many and in which lanes, and that those are for the agent or key that has them. Missions in `waiting_on_you` (the owner lane) are for me: list them, never start them. If `owner_first` is set, say it first: it matters more than your mission and only I can do it.
 
 If there's no mission and the reply has `caught_up`, tell me I'm caught up (its message), list what's waiting in `to_verify`, and offer the first suggestion with its cost. Ask before anything that costs credits, and stop there.
 
